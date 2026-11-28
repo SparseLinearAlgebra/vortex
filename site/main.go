@@ -2,7 +2,6 @@ package main
 
 import (
 	"html/template"
-	"net/http"
 	"os"
 	"strconv"
 )
@@ -38,14 +37,13 @@ func numexp(s string) int {
 	return c
 }
 
-func h2(w http.ResponseWriter, r *http.Request) {
-	s := r.URL.String()
+func h2(id int) {
+	f, _ := os.Create("exp" + strconv.Itoa(id))
 	anonstr := struct {
 		U string
 		Inf experiment
 	} {
-		U: s,
-		Inf: exps[numexp(s)],
+		Inf: exps[id],
 	}
 	d := template.Must(template.New("main").Parse(`<div>
 		<hr>
@@ -54,7 +52,7 @@ func h2(w http.ResponseWriter, r *http.Request) {
 		<p>{{ .Inf.ID}}</p>
 		<hr>
 	</div>`))
-	d.Execute(w, anonstr)
+	d.Execute(f, anonstr)
 }
 
 func h() {
@@ -108,7 +106,6 @@ func h() {
 }
 
 func main() {
-	serv := http.NewServeMux()
 	exps = append(exps, experiment{ID: "0", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "1", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "2", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
@@ -122,7 +119,7 @@ func main() {
 	exps = append(exps, experiment{ID: "10", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "11", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	for i:= 0; i < len(exps); i++ {
-		serv.HandleFunc("/exp" + exps[i].ID, h2)
+		h2(i)
 	}
 	h()
 }
