@@ -1,9 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"html/template"
 	"net/http"
+	"os"
 	"strconv"
 )
 
@@ -40,7 +40,6 @@ func numexp(s string) int {
 
 func h2(w http.ResponseWriter, r *http.Request) {
 	s := r.URL.String()
-	fmt.Println(exps[numexp(s)])
 	anonstr := struct {
 		U string
 		Inf experiment
@@ -58,7 +57,7 @@ func h2(w http.ResponseWriter, r *http.Request) {
 	d.Execute(w, anonstr)
 }
 
-func h(w http.ResponseWriter, r *http.Request) {
+func h() {
 	d := template.Must(template.New("main").Parse(`<head>
 			<style>
 				th, td {
@@ -104,13 +103,12 @@ func h(w http.ResponseWriter, r *http.Request) {
 		</table>
 		<a href="/info">info</a>
 </div>`))
-	d.Execute(w, exps)
+	f, _ := os.Create("main.html")
+	d.Execute(f, exps)
 }
 
 func main() {
 	serv := http.NewServeMux()
-	serv.HandleFunc("/", h)
-	serv.HandleFunc("/info", h2)
 	exps = append(exps, experiment{ID: "0", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "1", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "2", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
@@ -123,20 +121,8 @@ func main() {
 	exps = append(exps, experiment{ID: "9", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "10", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "11", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	serv.HandleFunc("/exp0", h2)
-	serv.HandleFunc("/exp1", h2)
-	serv.HandleFunc("/exp2", h2)
-	serv.HandleFunc("/exp3", h2)
-	serv.HandleFunc("/exp4", h2)
-	serv.HandleFunc("/exp5", h2)
-	serv.HandleFunc("/exp6", h2)
-	serv.HandleFunc("/exp7", h2)
-	serv.HandleFunc("/exp8", h2)
-	serv.HandleFunc("/exp9", h2)
-	serv.HandleFunc("/exp10", h2)
-	serv.HandleFunc("/exp11", h2)
-	err := http.ListenAndServe(":4000", serv)
-	if (err != nil) {
-		fmt.Println(err)
+	for i:= 0; i < len(exps); i++ {
+		serv.HandleFunc("/exp" + exps[i].ID, h2)
 	}
+	h()
 }
