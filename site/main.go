@@ -38,7 +38,7 @@ func numexp(s string) int {
 }
 
 func h2(id int) {
-	f, _ := os.Create("exp" + strconv.Itoa(id))
+	f, _ := os.Create("exp" + strconv.Itoa(id) + ".html")
 	anonstr := struct {
 		U string
 		Inf experiment
@@ -94,7 +94,7 @@ func h() {
 				<td> {{ .Sim}} </td>
 				<td> {{ .Res}} </td>
 				<td> {{ .RepLink}} </td>
-				<td><a href="/exp{{ .ID}}"> info </a></td>
+				<td><a href="exp{{ .ID}}.html"> info </a></td>
 			</tr>
 			{{end}}
 		</tbody>
@@ -109,15 +109,6 @@ func main() {
 	exps = append(exps, experiment{ID: "0", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "1", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	exps = append(exps, experiment{ID: "2", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "3", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "4", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "5", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "6", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "7", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "8", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "9", Lib: "iostream", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "10", Lib: "iostream1", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
-	exps = append(exps, experiment{ID: "11", Lib: "iostream2", Date: "27.11.2026", Gpu: "Nvidia GeForce RTX 5090", Desc: "test", Gpucomm: "111", Libcomm: "222", Sim: "testsim", Res: "Good", RepLink: "https://github.com"})
 	for i:= 0; i < len(exps); i++ {
 		h2(i)
 	}
